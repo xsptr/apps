@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nonton Bareng, Yuk?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* :root {
+        --bg-deep: #1a0510;
+        --bg-mid: #3d0f28;
+        --bg-warm: #5c1a35;
+        --gold: #d9a441;
+        --gold-soft: #e8c988;
+        --rose: #e8a3b8;
+        --rose-deep: #c0526f;
+        --cream: #f6e9de;
+        --cream-dim: #d8c3b5;
+        --shadow: rgba(10, 2, 8, 0.6);
+      } */
+
+      :root {
+        --bg-deep: #1a0805;
+        --bg-mid: #3d170f;
+        --bg-warm: #5c2517;
+        --gold: #d9823b;
+        --gold-soft: #e8b078;
+        --rose: #e8a083;
+        --rose-deep: #c45b32;
+        --cream: #f6e9de;
+        --cream-dim: #d8c3b5;
+        --shadow: rgba(10, 4, 2, 0.6);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(ellipse at 50% -10%, var(--bg-warm) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+        font-family: 'Poppins', sans-serif;
+        color: var(--cream);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Ambient film-grain vignette */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* Floating embers / hearts */
+      .ember {
+        position: fixed;
+        bottom: -40px;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0.7;
+        animation: float-up linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes float-up {
+        0% {
+          transform: translateY(0) translateX(0) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(0.6);
+          opacity: 0;
+        }
+      }
+
+      /* Film sprocket border strips, top and bottom */
+      .sprockets {
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 16px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 3;
+        opacity: 0.35;
+      }
+      .sprockets.top {
+        top: 0;
+      }
+      .sprockets.bottom {
+        bottom: 0;
+      }
+      .sprockets span {
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--cream);
+      }
+
+      /* ===== Mobile-first base (phones, ~360–480px) ===== */
+
+      .stage {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        padding: 36px 22px 44px;
+      }
+
+      .eyebrow {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 0.85rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin: 0 0 14px;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        content: '✦';
+        color: var(--rose);
+        margin: 0 8px;
+        font-size: 0.6rem;
+        vertical-align: middle;
+      }
+
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.7rem;
+        line-height: 1.28;
+        margin: 0 0 12px;
+        color: var(--cream);
+        text-shadow: 0 4px 24px var(--shadow);
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--rose);
+      }
+
+      .sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.08rem;
+        color: var(--cream-dim);
+        line-height: 1.55;
+        max-width: 320px;
+        margin: 0 auto 34px;
+      }
+
+      .buttons {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        min-height: 140px;
+      }
+
+      button {
+        font-family: 'Poppins', sans-serif;
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        letter-spacing: 0.03em;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.35s ease,
+          font-size 0.35s ease,
+          padding 0.35s ease,
+          opacity 0.3s ease;
+      }
+
+      #yes {
+        width: 100%;
+        max-width: 260px;
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, var(--rose-deep));
+        color: #2a0a15;
+        font-weight: 600;
+        padding: 15px 30px;
+        font-size: 1rem;
+        box-shadow:
+          0 10px 26px rgba(217, 164, 65, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      #yes:hover,
+      #yes:focus-visible {
+        box-shadow:
+          0 14px 36px rgba(217, 164, 65, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+
+      #no {
+        position: relative;
+        background: transparent;
+        color: var(--cream-dim);
+        font-weight: 400;
+        padding: 12px 26px;
+        font-size: 0.88rem;
+        border: 1px solid rgba(246, 233, 222, 0.35);
+      }
+
+      #no:hover,
+      #no:active {
+        color: var(--cream);
+        border-color: rgba(246, 233, 222, 0.6);
+      }
+
+      .caption {
+        margin-top: 26px;
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 0.92rem;
+        color: var(--rose);
+        min-height: 2.6em;
+        opacity: 0.9;
+        transition: opacity 0.3s ease;
+        padding: 0 8px;
+      }
+
+      .answer {
+        display: none;
+        animation: reveal 0.7s ease forwards;
+      }
+
+      .answer.show {
+        display: block;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .answer h2 {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.6rem;
+        color: var(--gold-soft);
+        margin: 0 0 10px;
+      }
+
+      .answer p {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        color: var(--cream-dim);
+        margin: 0;
+        max-width: 300px;
+        margin-inline: auto;
+      }
+
+      .ticket-icon {
+        font-size: 1.9rem;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ember {
+          animation: none;
+          display: none;
+        }
+        button {
+          transition: none;
+        }
+      }
+
+      /* ===== Scale up progressively for larger screens ===== */
+
+      @media (min-width: 480px) {
+        .sprockets {
+          height: 22px;
+        }
+        .sprockets span {
+          width: 10px;
+          height: 10px;
+        }
+
+        .stage {
+          max-width: 480px;
+          padding: 48px 32px 56px;
+        }
+        .eyebrow {
+          font-size: 0.95rem;
+          letter-spacing: 0.32em;
+          margin-bottom: 16px;
+        }
+        h1 {
+          font-size: 2.2rem;
+          margin-bottom: 14px;
+        }
+        .sub {
+          font-size: 1.2rem;
+          max-width: 380px;
+          margin-bottom: 40px;
+        }
+
+        .buttons {
+          flex-direction: row;
+          gap: 20px;
+        }
+        #yes {
+          width: auto;
+          font-size: 1.05rem;
+          padding: 16px 38px;
+        }
+        #no {
+          font-size: 0.95rem;
+          padding: 15px 30px;
+        }
+        .caption {
+          font-size: 1rem;
+          margin-top: 32px;
+        }
+
+        .answer h2 {
+          font-size: 2rem;
+        }
+        .answer p {
+          font-size: 1.15rem;
+          max-width: 340px;
+        }
+        .ticket-icon {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .stage {
+          max-width: 560px;
+          padding: 56px 40px 64px;
+        }
+        h1 {
+          font-size: 3.1rem;
+        }
+        .sub {
+          font-size: 1.3rem;
+          max-width: 420px;
+        }
+        .answer h2 {
+          font-size: 2.4rem;
+        }
+        .answer p {
+          font-size: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sprockets top"></div>
+    <div class="sprockets bottom"></div>
+
+    <div class="stage">
+      <div id="question">
+        <p class="eyebrow">Undangan</p>
+        <h1>Jadi kapan spiderman ?</h1>
+        <p class="sub">
+          Tiket gampang, popcorn bisa disiapin,<br />
+          Tinggal 1 lagi, <br />
+          Kamu mau duduk sebelahku, atau harus ku booking-in dulu??
+        </p>
+
+        <div class="buttons">
+          <button id="yes" onclick="jawabYa()">Ya, aku mau!</button>
+          <button id="no">Nanti dulu</button>
+        </div>
+
+        <p class="caption" id="caption">psst.. tombol "Ya" kelihatannya tidak sabar menunggumu ✌️</p>
+      </div>
+
+      <div class="answer" id="answer">
+        <span class="ticket-icon">🎬</span>
+        <h2>Sudah kuduga~</h2>
+        <p>Dua tiket sudah kupesan. Aku pilihkan kursi terbaik di bioskop, tepat di sebelahku.</p>
+        <p>Tolong kirim konfirmasi ini, biar ga nungguin ya! 😊</p>
+      </div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById('no');
+      const yesBtn = document.getElementById('yes');
+      const caption = document.getElementById('caption');
+      const stage = document.querySelector('.stage');
+
+      const godaan = [
+        'psst.. tombol "Ya" kelihatannya tidak sabar menunggumu ✌️',
+        'yah, "Tidak" nya kabur lagi..',
+        'sepertinya hatimu sudah menjawab duluan 😌',
+        'ayolah, satu klik saja~',
+        'serius nih?',
+        'masa sih?',
+        'yakin?',
+        'tombol "Ya" makin semangat, lho',
+        'aku tunggu di depan bioskop ya...'
+      ];
+
+      let scale = 1;
+      let dodge = 0;
+
+      function pindahTombolNo() {
+        const rect = stage.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        const maxX = Math.max(rect.width - btnRect.width - 24, 40);
+        const maxY = window.innerWidth < 480 ? 26 : 40;
+
+        const x = (Math.random() - 0.5) * Math.min(maxX, 200);
+        const y = (Math.random() - 0.5) * maxY;
+
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      function besarkanYa() {
+        if (scale < 2.1) {
+          scale += 0.18;
+          yesBtn.style.fontSize = 1.05 * scale + 'rem';
+          yesBtn.style.padding = 16 * Math.min(scale, 1.6) + 'px ' + 38 * Math.min(scale, 1.7) + 'px';
+        }
+        dodge = (dodge + 1) % godaan.length;
+        caption.style.opacity = 0;
+        setTimeout(() => {
+          caption.textContent = godaan[dodge];
+          caption.style.opacity = 0.9;
+        }, 200);
+      }
+
+      noBtn.addEventListener('mouseenter', () => {
+        pindahTombolNo();
+        besarkanYa();
+      });
+
+      noBtn.addEventListener('click', e => {
+        e.preventDefault();
+        pindahTombolNo();
+        besarkanYa();
+      });
+
+      noBtn.addEventListener(
+        'touchstart',
+        e => {
+          e.preventDefault();
+          pindahTombolNo();
+          besarkanYa();
+        },
+        { passive: false }
+      );
+
+      function jawabYa() {
+        document.getElementById('question').style.display = 'none';
+        const answer = document.getElementById('answer');
+        answer.classList.add('show');
+      }
+
+      // Ambient floating embers/hearts
+      function buatEmber() {
+        const el = document.createElement('div');
+        el.className = 'ember';
+        const isHeart = Math.random() > 0.55;
+        const size = 6 + Math.random() * 10;
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.setProperty('--drift', Math.random() * 80 - 40 + 'px');
+        el.style.animationDuration = 10 + Math.random() * 10 + 's';
+        el.style.background = isHeart
+          ? 'radial-gradient(circle, #e8a3b8, transparent 70%)'
+          : 'radial-gradient(circle, #d9a441, transparent 70%)';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 21000);
+      }
+
+      setInterval(buatEmber, 900);
+      for (let i = 0; i < 6; i++) setTimeout(buatEmber, i * 300);
+    </script>
+  </body>
+</html>
