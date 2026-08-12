@@ -123,6 +123,196 @@
         background: var(--cream);
       }
 
+      /* ===== Opening flow — tambahan tanpa mengubah desain utama ===== */
+      .intro-screen,
+      .opening-screen,
+      .confirm-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 36px 22px;
+        background: radial-gradient(ellipse at 50% -10%, var(--bg-warm) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      }
+
+      .intro-screen,
+      .opening-screen {
+        transition:
+          opacity 0.45s ease,
+          visibility 0.45s ease;
+      }
+
+      .intro-screen.hide,
+      .opening-screen.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .opening-content {
+        width: 100%;
+        max-width: 480px;
+        animation: reveal 0.7s ease forwards;
+      }
+
+      .opening-content h1 {
+        font-size: 2.2rem;
+        margin-bottom: 14px;
+      }
+
+      .opening-content .sub {
+        margin-bottom: 30px;
+      }
+
+      .next-btn,
+      .confirm-btn {
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, var(--rose-deep));
+        color: #2a0a15;
+        font-weight: 600;
+        padding: 15px 34px;
+        font-size: 1rem;
+        box-shadow:
+          0 10px 26px rgba(217, 164, 65, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .next-btn:hover,
+      .next-btn:focus-visible,
+      .confirm-btn:hover,
+      .confirm-btn:focus-visible {
+        box-shadow:
+          0 14px 36px rgba(217, 164, 65, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+
+      .confirm-modal {
+        z-index: 20;
+        background: rgba(10, 4, 2, 0.72);
+        backdrop-filter: blur(7px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.35s ease,
+          visibility 0.35s ease;
+      }
+
+      .confirm-modal.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .modal-card {
+        width: min(100%, 390px);
+        padding: 34px 26px 30px;
+        border: 1px solid rgba(246, 233, 222, 0.18);
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(92, 37, 23, 0.96), rgba(26, 8, 5, 0.98));
+        box-shadow: 0 24px 70px var(--shadow);
+        animation: modalReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      .modal-card .ticket-icon {
+        margin-bottom: 10px;
+      }
+
+      .modal-card h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.75rem;
+        margin: 0 0 10px;
+        color: var(--cream);
+      }
+
+      .modal-card p {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.12rem;
+        line-height: 1.55;
+        color: var(--cream-dim);
+        margin: 0 auto 24px;
+        max-width: 320px;
+      }
+
+      .attention-list {
+        text-align: left;
+        margin: 0 auto 24px;
+        max-width: 340px;
+      }
+
+      .attention-list p {
+        position: relative;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.08rem;
+        line-height: 1.45;
+        color: var(--cream-dim);
+        margin: 0 0 14px;
+        padding-left: 22px;
+        max-width: none;
+      }
+
+      .attention-list p::before {
+        content: '•';
+        position: absolute;
+        left: 3px;
+        top: 0;
+        color: var(--gold-soft);
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+      }
+
+      .attention-list p:last-child {
+        margin-bottom: 0;
+      }
+
+      .attention-list span {
+        font-size: 0.92em;
+        color: var(--rose);
+        font-style: italic;
+      }
+
+      @keyframes modalReveal {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (min-width: 480px) {
+        .opening-content h1 {
+          font-size: 3.1rem;
+        }
+
+        .opening-content .sub {
+          font-size: 1.3rem;
+        }
+
+        .next-btn,
+        .confirm-btn {
+          font-size: 1.05rem;
+          padding: 16px 38px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .intro-screen,
+        .opening-screen,
+        .confirm-modal {
+          transition: none;
+        }
+
+        .opening-content,
+        .modal-card {
+          animation: none;
+        }
+      }
+
       /* ===== Mobile-first base (phones, ~360–480px) ===== */
 
       .stage {
@@ -386,10 +576,61 @@
     </style>
   </head>
   <body>
+    <!-- Halaman pembuka tambahan -->
+    <section class="intro-screen" id="introScreen">
+      <div class="opening-content">
+        <p class="eyebrow">Halo, kenalan dulu</p>
+        <h1>Hai, aku <br /><em>Fiska Esaputra.</em></h1>
+        <p class="sub">
+          Kalau kamu bertanya-tanya kenapa namaku tiba-tiba muncul pagi-pagi, jawabannya sederhana:<br /><br />
+          <strong>aku sedang mencoba mencuri satu senyummu hari ini.</strong><br />
+          Tenang, cuma satu. Tidak akan kutambah pajak. 😌
+        </p>
+        <button class="next-btn" id="nextIntro">Next ✦</button>
+      </div>
+    </section>
+
+    <section class="opening-screen hide" id="openingScreen">
+      <div class="opening-content">
+        <p class="eyebrow">Sedikit catatan</p>
+        <h1>Tidak ada yang<br /><em>serius</em> di sini. ✌️</h1>
+        <p class="sub">
+          Sesuai syarat dan ketentuan yang berlaku dari surat<br />
+          feedback sebelumnya.<br />
+          Ini murni hanya selingan<br />
+          <strong>sebagai pembuka semangat hari ini.</strong><br />
+          Tidak ada maksud atau mengharap sesuatu. 😉
+        </p>
+        <button class="next-btn" id="nextOpening">Next ✦</button>
+      </div>
+    </section>
+
+    <section class="opening-screen hide" id="openingScreen2">
+      <div class="opening-content">
+        <p class="eyebrow">Sedikit catatan</p>
+        <h1>Semoga hari ini <em>menyenangkan</em>. 😊</h1>
+        <p class="sub">Sehat-<strong>sehat yaa!!✨</strong><br /></p>
+        <button class="next-btn" id="nextOpening2">Next ✦</button>
+      </div>
+    </section>
+
+    <div class="confirm-modal" id="confirmModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="attentionTitle">
+        <span class="ticket-icon">🎬</span>
+        <h2 id="attentionTitle">Perhatian</h2>
+        <div class="attention-list">
+          <p>Jangan sampai ada yang lihat ini <span>(takutnya ada yang iri)</span></p>
+          <p>Mohon tahan dulu senyumnya sampai bertemu nanti!</p>
+          <p>Kalau senyumnya tidak bisa ditahan, mohon sisakan untuk saya nanti</p>
+        </div>
+        <button class="confirm-btn" id="confirmBtn">Konfirmasi ✦</button>
+      </div>
+    </div>
+
     <div class="sprockets top"></div>
     <div class="sprockets bottom"></div>
 
-    <div class="stage">
+    <div class="stage" id="invitationStage" style="display: none">
       <div id="question">
         <p class="eyebrow">Undangan</p>
         <h1>Jadi kapan spiderman ?</h1>
@@ -411,11 +652,50 @@
         <span class="ticket-icon">🎬</span>
         <h2>Sudah kuduga~</h2>
         <p>Dua tiket sudah kupesan. Aku pilihkan kursi terbaik di bioskop, tepat di sebelahku.</p>
-        <p>Tolong kirim konfirmasi ini, biar ga nungguin ya! 😊</p>
+        <p><em>Kalau begitu, sampai bertemu nanti! Jangan lupa bawa senyum yang tadi sempat ditahan</em> 😊</p>
       </div>
     </div>
 
     <script>
+      // ===== Opening flow — tambahan saja =====
+      const introScreen = document.getElementById('introScreen');
+      const openingScreen = document.getElementById('openingScreen');
+      const openingScreen2 = document.getElementById('openingScreen2');
+      const nextIntro = document.getElementById('nextIntro');
+      const nextOpening = document.getElementById('nextOpening');
+      const nextOpening2 = document.getElementById('nextOpening2');
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmBtn = document.getElementById('confirmBtn');
+      const invitationStage = document.getElementById('invitationStage');
+
+      nextIntro.addEventListener('click', () => {
+        introScreen.classList.add('hide');
+        openingScreen.classList.remove('hide');
+      });
+
+      nextOpening.addEventListener('click', () => {
+        openingScreen.classList.add('hide');
+        openingScreen2.classList.remove('hide');
+      });
+
+      nextOpening2.addEventListener('click', () => {
+        confirmModal.classList.add('show');
+        confirmModal.setAttribute('aria-hidden', 'false');
+      });
+
+      confirmBtn.addEventListener('click', () => {
+        confirmModal.classList.remove('show');
+        confirmModal.setAttribute('aria-hidden', 'true');
+
+        // Tutup seluruh halaman pembuka sebelum menampilkan undangan utama
+        openingScreen.classList.add('hide');
+        openingScreen2.classList.add('hide');
+
+        // Tampilkan tampilan undangan nonton
+        invitationStage.style.display = 'block';
+      });
+
+      // ===== Script undangan asli =====
       const noBtn = document.getElementById('no');
       const yesBtn = document.getElementById('yes');
       const caption = document.getElementById('caption');
