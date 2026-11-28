@@ -1,0 +1,1 @@
+window.Mischief={create(items){let queue=[],last=-1,count=0;return {next(){if(!queue.length){queue=items.map((_,i)=>i);for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}if(queue.length>1&&queue[0]===last)[queue[0],queue[1]]=[queue[1],queue[0]]}last=queue.shift();count++;return {dialog:items[last],count}}}}};
