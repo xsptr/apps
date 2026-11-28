@@ -3,18 +3,59 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="theme-color" content="#f8f4ea" />
-		<meta name="description" content="I have something to ask you." />
-		<meta property="og:title" content="Definitely Not Flirting." />
-		<meta property="og:description" content="I have something to ask you." />
-		<title>Definitely Not Flirting.</title>
-		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+		<meta name="theme-color" content="#f3f5f7" />
+		<meta name="description" content="Enter your access code to continue." />
+		<meta property="og:title" content="Private Access" />
+		<meta property="og:description" content="Enter your access code to continue." />
+		<title>Private Access</title>
+		<link rel="icon" href="access.svg" type="image/svg+xml" />
 		<link rel="stylesheet" href="assets/css/style.css" />
 		<link rel="stylesheet" href="assets/css/animations.css" />
 		<link rel="stylesheet" href="assets/css/responsive.css" />
+		<link rel="stylesheet" href="assets/css/access.css" />
 	</head>
-	<body>
-		<main class="shell">
+	<body class="locked">
+		<section id="access" class="access" aria-labelledby="access-title">
+			<div class="access-card">
+				<div class="access-icon">
+					<svg
+						viewBox="0 0 24 24"
+						width="28"
+						height="28"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<rect x="5" y="10" width="14" height="11" rx="3" />
+						<path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+					</svg>
+				</div>
+				<div class="access-kicker">RESTRICTED ACCESS</div>
+				<h1 id="access-title">Private access.</h1>
+				<p>Enter your access code to continue.</p>
+				<form id="access-form">
+					<label for="passcode">Access code</label
+					><input
+						id="passcode"
+						type="password"
+						inputmode="numeric"
+						pattern="[0-9]*"
+						autocomplete="off"
+						maxlength="6"
+						placeholder="••••••"
+						required
+						aria-describedby="access-error"
+					/>
+					<div id="access-error" role="status"></div>
+					<button type="submit">Continue <span aria-hidden="true">→</span></button>
+				</form>
+				<small>Access is limited to authorized visitors.</small>
+			</div>
+			<footer>PRIVATE SESSION · ACCESS PORTAL</footer>
+		</section>
+		<main class="shell" hidden>
 			<header>
 				<button class="brand" id="brand" aria-label="Unnecessary Effort">unnecessary effort<span>.</span></button
 				><button id="sound" class="sound" aria-pressed="false" aria-label="Aktifkan suara">♫ <span>off</span></button>
@@ -25,11 +66,12 @@
 		</main>
 		<div id="toast" role="status"></div>
 		<div id="confetti" aria-hidden="true"></div>
-		<noscript>Aktifkan JavaScript untuk membuka undangan ini.</noscript>
+		<noscript>JavaScript is required to continue.</noscript>
 		<script src="assets/js/config.js" defer></script>
 		<script src="assets/js/dialogues.js" defer></script>
 		<script src="assets/js/mischief.js" defer></script>
 		<script src="assets/js/effects.js" defer></script>
 		<script src="assets/js/app.js" defer></script>
+		<script src="assets/js/access.js" defer></script>
 	</body>
 </html>

@@ -17,3 +17,6 @@ Pilih aktivitas, lalu setuju, minta alasan lain, ganti aktivitas, atau akhiri. T
 
 ## Kompatibilitas
 Target iPhone 11 (414 × 896 CSS px), Safari dan WhatsApp in-app browser. Safe area, 100dvh dengan fallback 100vh, scroll pada layar pendek, reduced motion, tanpa dependensi eksternal. Menggunakan font sistem dan Georgia, ilustrasi inline dan audio Web Audio API. Tidak perlu unduh aset tambahan. Preview link menggunakan metadata judul/deskripsi; tampilan preview bergantung pada WhatsApp. Tiket hanya ilustrasi, bukan reservasi nyata.
+
+## Access code
+Default: `082026`. Edit `passcode` in `assets/js/config.js` as a quoted numeric string (leading zeros supported). Reload requires the code again; no storage. This is a client-side visual gate, not authentication: source code and assets remain publicly readable on GitHub Pages. Neutral title, icon and metadata remain in place even after unlocking. Existing cached link previews may persist.
